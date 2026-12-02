@@ -1,0 +1,908 @@
+/* =========================================================
+   TecladoMania - Landing page (Projeto Final - Etapa III)
+   Desenvolvido por TechHard
+   Cores da identidade: cinza-escuro (hardware) e verde (RGB)
+   ========================================================= */
+
+:root {
+  --cinza-escuro: #1f2328;
+  --cinza-medio: #2b3036;
+  --cinza-claro: #f3f5f4;
+  --cinza-texto: #4a525b;
+  --verde: #22c55e;
+  --verde-escuro: #15803d;
+  --verde-claro: #dcfce7;
+  --branco: #ffffff;
+  --erro: #b91c1c;
+  --erro-fundo: #fee2e2;
+  --raio: 12px;
+  --sombra: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --fonte: "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  --largura-max: 1120px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* compensa o cabeçalho fixo */
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--cinza-escuro);
+  background: var(--branco);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+a {
+  color: var(--verde-escuro);
+}
+
+/* Foco visível para quem navega com o teclado (RNF08) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container--estreito {
+  max-width: 720px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pular-conteudo {
+  position: absolute;
+  left: 10px;
+  top: -60px;
+  background: var(--verde);
+  color: var(--cinza-escuro);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  z-index: 200;
+}
+
+.pular-conteudo:focus {
+  top: 10px;
+}
+
+.centro {
+  text-align: center;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-block;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.botao:hover {
+  transform: translateY(-2px);
+}
+
+.botao--primario {
+  background: var(--verde);
+  color: var(--cinza-escuro);
+}
+
+.botao--primario:hover {
+  background: #16a34a;
+}
+
+.botao--secundario {
+  border-color: var(--verde);
+  color: var(--branco);
+}
+
+.botao--secundario-escuro {
+  border-color: var(--cinza-escuro);
+  color: var(--cinza-escuro);
+}
+
+.botao--whatsapp {
+  background: #25d366;
+  color: var(--cinza-escuro);
+}
+
+.botao--bloco {
+  display: block;
+  width: 100%;
+}
+
+.botao:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ---------- Cabeçalho e menu ---------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--cinza-escuro);
+  border-bottom: 2px solid var(--verde);
+}
+
+.cabecalho__interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--branco);
+  text-decoration: none;
+  font-size: 1.3rem;
+}
+
+.marca__tecla {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--verde);
+  border-radius: 8px;
+  background: var(--cinza-medio);
+  color: var(--verde);
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 3px 0 #111;
+}
+
+.marca__nome strong {
+  color: var(--verde);
+}
+
+.menu__lista {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu__lista a {
+  display: block;
+  padding: 10px 14px;
+  color: var(--branco);
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.menu__lista a:hover {
+  background: var(--cinza-medio);
+}
+
+.menu__lista .menu__destaque {
+  background: var(--verde);
+  color: var(--cinza-escuro);
+  font-weight: 700;
+}
+
+.menu__lista .menu__destaque:hover {
+  background: #16a34a;
+}
+
+.menu-botao {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.menu-botao__linha {
+  display: block;
+  width: 26px;
+  height: 3px;
+  margin: 5px 0;
+  background: var(--branco);
+  border-radius: 2px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.menu-botao[aria-expanded="true"] .menu-botao__linha:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-botao[aria-expanded="true"] .menu-botao__linha:nth-child(2) {
+  opacity: 0;
+}
+.menu-botao[aria-expanded="true"] .menu-botao__linha:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ---------- Banner (Tela 1) ---------- */
+.banner {
+  background: linear-gradient(135deg, var(--cinza-escuro) 0%, var(--cinza-medio) 100%);
+  color: var(--branco);
+  padding: 64px 0 32px;
+}
+
+.banner__interno {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.etiqueta {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--verde);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.banner h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  text-transform: uppercase;
+}
+
+.destaque {
+  color: var(--verde);
+}
+
+.banner__descricao {
+  font-size: 1.1rem;
+  color: #d6dbe0;
+  max-width: 520px;
+}
+
+.banner__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.banner__imagem {
+  margin: 0;
+  filter: drop-shadow(0 0 24px rgba(34, 197, 94, 0.35));
+}
+
+.destaques {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 32px;
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: #d6dbe0;
+}
+
+.destaques span {
+  color: var(--verde);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+/* ---------- Seções ---------- */
+.secao {
+  padding: 72px 0;
+}
+
+.secao--escura {
+  background: var(--cinza-escuro);
+  color: var(--branco);
+}
+
+.secao--destaque {
+  background: var(--verde-claro);
+}
+
+.secao__titulo {
+  text-align: center;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  text-transform: uppercase;
+}
+
+.secao__subtitulo {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 40px;
+  color: var(--cinza-texto);
+}
+
+.secao--escura .secao__titulo {
+  color: var(--branco);
+  margin-bottom: 40px;
+}
+
+.grade {
+  display: grid;
+  gap: 24px;
+}
+
+.grade--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grade--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.aviso {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #c3c9cf;
+}
+
+.aviso--claro {
+  color: var(--cinza-texto);
+}
+
+/* Características (RF02) */
+.cartao-info {
+  padding: 28px 22px;
+  background: var(--cinza-claro);
+  border-radius: var(--raio);
+  border-top: 4px solid var(--verde);
+}
+
+.cartao-info__icone {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--cinza-escuro);
+  color: var(--verde);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.cartao-info p {
+  margin: 0;
+  color: var(--cinza-texto);
+}
+
+/* Catálogo (Tela 2 - RF03) */
+.produto {
+  display: flex;
+  flex-direction: column;
+  background: var(--cinza-medio);
+  border-radius: var(--raio);
+  overflow: hidden;
+  border: 1px solid #3a4048;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.produto:hover {
+  transform: translateY(-4px);
+  border-color: var(--verde);
+}
+
+.produto img {
+  width: 100%;
+  padding: 24px;
+  background: #24292f;
+}
+
+.produto__corpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.produto__corpo p {
+  color: #d6dbe0;
+  margin: 0 0 12px;
+}
+
+.produto__corpo .produto__preco {
+  margin-top: auto;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--verde);
+}
+
+/* Switches (Tela 3 - RF04) */
+.switch {
+  padding: 28px 24px;
+  border-radius: var(--raio);
+  background: var(--cinza-claro);
+  text-align: center;
+  border-top: 6px solid;
+}
+
+.switch h3 {
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.switch--red { border-color: #dc2626; }
+.switch--blue { border-color: #2563eb; }
+.switch--brown { border-color: #92400e; }
+
+.switch__tipo {
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.switch p:last-child {
+  color: var(--cinza-texto);
+  margin: 0;
+}
+
+.tabela-rolagem {
+  overflow-x: auto;
+  margin-top: 40px;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+.tabela caption {
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.tabela th,
+.tabela td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #d9dfdc;
+  text-align: left;
+}
+
+.tabela thead th {
+  background: var(--cinza-escuro);
+  color: var(--branco);
+}
+
+.tabela tbody tr:nth-child(even) {
+  background: var(--cinza-claro);
+}
+
+/* Formulário (Tela 4 - RF05 a RF07) */
+.formulario {
+  background: var(--branco);
+  padding: 32px;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.campo {
+  margin-bottom: 18px;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.campo input[type="text"],
+.campo input[type="tel"] {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 2px solid #c9d0cc;
+  border-radius: 8px;
+}
+
+.campo input:focus {
+  border-color: var(--verde-escuro);
+}
+
+.campo input[aria-invalid="true"] {
+  border-color: var(--erro);
+  background: var(--erro-fundo);
+}
+
+.campo__erro {
+  margin: 4px 0 0;
+  color: var(--erro);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo__erro:empty {
+  display: none;
+}
+
+.campo--checkbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.campo--checkbox input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--verde-escuro);
+}
+
+.campo--checkbox label {
+  margin: 0;
+}
+
+.campo--checkbox .campo__erro {
+  flex-basis: 100%;
+}
+
+.privacidade {
+  padding: 14px;
+  margin-bottom: 14px;
+  border-left: 4px solid var(--verde);
+  background: var(--cinza-claro);
+  font-size: 0.9rem;
+  color: var(--cinza-texto);
+}
+
+.obrigatorio {
+  font-size: 0.85rem;
+  color: var(--cinza-texto);
+}
+
+.mensagem-falha {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--erro-fundo);
+  color: var(--erro);
+  font-weight: 600;
+}
+
+/* Confirmação e cupom (Tela 5 - RF08 / RF09) */
+.confirmacao {
+  background: var(--branco);
+  padding: 40px 32px;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+
+.confirmacao:focus {
+  outline: none;
+}
+
+.cupom {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 14px 28px;
+  border: 3px dashed var(--verde-escuro);
+  border-radius: var(--raio);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--verde-escuro);
+}
+
+/* Localização (Tela 6 - RF10 / RF11) */
+.localizacao {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.localizacao__mapa {
+  margin: 0;
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.localizacao__mapa img {
+  width: 100%;
+}
+
+.localizacao__dados h3 {
+  margin-top: 16px;
+  color: var(--verde-escuro);
+  text-transform: uppercase;
+  font-size: 1rem;
+}
+
+.localizacao__dados address {
+  font-style: normal;
+}
+
+.lista-check {
+  list-style: none;
+  padding: 0;
+}
+
+.lista-check li::before {
+  content: "✓ ";
+  color: var(--verde-escuro);
+  font-weight: 700;
+}
+
+/* Depoimentos (Tela 7 - RF13) */
+.depoimento {
+  margin: 0;
+  padding: 24px;
+  background: var(--cinza-medio);
+  border-radius: var(--raio);
+  border-left: 4px solid var(--verde);
+}
+
+.depoimento p {
+  margin: 0 0 12px;
+  font-style: italic;
+}
+
+.depoimento footer {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+/* Perguntas frequentes (Tela 7 - RF14) */
+.faq__item {
+  border: 1px solid #d9dfdc;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: var(--branco);
+}
+
+.faq__item summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  color: var(--verde-escuro);
+  line-height: 1;
+}
+
+.faq__item[open] summary::after {
+  content: "−";
+}
+
+.faq__item p {
+  margin: 0;
+  padding: 0 20px 16px;
+  color: var(--cinza-texto);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  background: #15181c;
+  color: #c3c9cf;
+  padding: 40px 0 20px;
+}
+
+.rodape__interno {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.rodape__marca {
+  font-size: 1.3rem;
+  color: var(--branco);
+  margin: 0;
+}
+
+.rodape__marca strong,
+.rodape__assinatura strong {
+  color: var(--verde);
+}
+
+.rodape__assinatura {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rodape__assinatura p {
+  margin: 0;
+}
+
+.rodape__assinatura span {
+  font-size: 0.85rem;
+}
+
+.rodape__copy {
+  text-align: center;
+  font-size: 0.85rem;
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #2b3036;
+}
+
+/* ---------- WhatsApp flutuante (RF12) ---------- */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: var(--cinza-escuro);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s;
+}
+
+.whatsapp-flutuante:hover {
+  transform: scale(1.08);
+}
+
+/* =========================================================
+   RESPONSIVIDADE (RF16 / RNF03)
+   ========================================================= */
+
+/* Tablet */
+@media (max-width: 960px) {
+  .grade--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .banner__interno,
+  .localizacao {
+    grid-template-columns: 1fr;
+  }
+
+  .banner__imagem {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  /* Menu vira "hambúrguer" */
+  .menu-botao {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--cinza-escuro);
+    border-bottom: 2px solid var(--verde);
+  }
+
+  .menu.menu--aberto {
+    display: block;
+  }
+
+  .menu__lista {
+    flex-direction: column;
+    padding: 12px 20px 20px;
+  }
+
+  .menu__lista a {
+    padding: 14px;
+  }
+}
+
+/* Celular (Tela 8) */
+@media (max-width: 600px) {
+  .grade--3,
+  .grade--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .secao {
+    padding: 52px 0;
+  }
+
+  .banner {
+    padding-top: 40px;
+    text-align: center;
+  }
+
+  .banner__descricao {
+    margin: 0 auto;
+  }
+
+  .banner__botoes {
+    flex-direction: column;
+  }
+
+  .banner__botoes .botao {
+    width: 100%;
+  }
+
+  .formulario,
+  .confirmacao {
+    padding: 24px 18px;
+  }
+
+  .cupom {
+    font-size: 1.5rem;
+    padding: 12px 18px;
+  }
+
+  .rodape__interno {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,63 @@
+# TecladoMania – Landing page (Projeto Final – Etapa III)
+
+Landing page da loja fictícia **TecladoMania**, desenvolvida pela agência **TechHard** para a disciplina Desenvolvimento de Sistemas Web I – Faculdade QI.
+
+**Grupo:** Anderson de Jesus Correa, Luiz Gustavo Deglinomeni, Juliana E. Neumann e Yago de Linhares França
+**Professor:** Cléber Figueiredo Fidelles
+
+## Tecnologias
+HTML5 (layout semântico), CSS3 (Grid, Flexbox, media queries) e JavaScript (validação e interações).
+
+## Estrutura
+```
+index.html      → estrutura da página (Telas 1 a 8 da prototipagem)
+css/style.css   → visual e responsividade
+js/script.js    → menu do celular, máscara e validação do formulário, confirmação/falha
+img/            → logo e ilustrações (SVG)
+```
+
+## Requisitos atendidos
+| Requisito | Onde está |
+|---|---|
+| RF01, RF15 | Cabeçalho, menu e banner com botões |
+| RF02 | Seção "Por que um teclado mecânico?" |
+| RF03 | Catálogo (K-01, K-02, Kit Gamer – preços demonstrativos) |
+| RF04 | Comparação de switches Red, Blue e Brown (cartões + tabela) |
+| RF05, RF06 | Formulário com nome, WhatsApp, bairro e aviso de privacidade |
+| RF07 | Validação em JavaScript com mensagem em cada campo |
+| RF08, RF09 | Confirmação com cupom BEMVINDO10 (só após envio aceito) e aviso de falha |
+| RF10, RF11 | Endereço, horário, mapa ilustrativo, retirada/entrega |
+| RF12 | Botão flutuante de WhatsApp e botão na confirmação |
+| RF13, RF14 | Depoimentos (exemplos) e perguntas frequentes |
+| RF16, RNF03 | Layout responsivo para computador, tablet e celular |
+| RF17 | Envio configurável (Formspree) em `js/script.js` |
+| RNF08 | `alt` nas imagens, `label` nos campos, foco visível, link "pular para o conteúdo", navegação por teclado |
+
+## Receber os contatos de verdade (opcional)
+1. Crie uma conta grátis em https://formspree.io e um novo formulário.
+2. Copie o endereço (ex.: `https://formspree.io/f/abcdwxyz`).
+3. Cole em `ENDERECO_ENVIO` no início de `js/script.js`.
+
+Sem isso, a página funciona em **modo demonstração** (simula o envio).
+Para testar a falha de envio (T06), abra a página com `?falha=1` no final do endereço.
+
+## Publicar no GitHub Pages
+1. Suba os arquivos para um repositório no GitHub (o `index.html` na raiz).
+2. Em **Settings → Pages**, escolha a branch `main` e a pasta `/ (root)`.
+3. Depois de alguns minutos o site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+
+## Testes realizados (plano da Etapa II)
+| Teste | Resultado |
+|---|---|
+| T01 Navegação | Menu e botões levam à seção correta |
+| T02 Catálogo | Cartões exibem imagem, nome, descrição e preço |
+| T03 Formulário vazio | Mostra erro em todos os campos obrigatórios |
+| T04 WhatsApp inválido | Pede a correção do número |
+| T05 Envio válido | Mostra a confirmação com o cupom |
+| T06 Falha de envio | Mostra aviso e orienta usar o WhatsApp |
+| T07 WhatsApp | Abre conversa (número demonstrativo) |
+| T08 Responsividade | Sem rolagem horizontal em 1366px, 800px e 390px |
+| T09 Navegadores | Testado no Chrome; conferir no Edge e Firefox antes de entregar |
+| T10 Imagens | Carregam com proporção correta |
+
+> Endereço, telefone, preços, cupom e depoimentos são dados demonstrativos.

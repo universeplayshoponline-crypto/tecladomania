@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TecladoMania: teclados mecânicos, switches e periféricos na loja do seu bairro. Cadastre-se e receba um cupom de boas-vindas.">
+  <title>TecladoMania | Teclados mecânicos no seu bairro</title>
+  <link rel="icon" href="img/logo-techhard.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Link para pular direto ao conteúdo (acessibilidade - navegação por teclado) -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- RF01 / RF15: cabeçalho com marca e menu de navegação -->
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+      <a href="#inicio" class="marca" aria-label="TecladoMania - voltar ao início">
+        <span class="marca__tecla" aria-hidden="true">TM</span>
+        <span class="marca__nome">Teclado<strong>Mania</strong></span>
+      </a>
+
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <span class="menu-botao__linha"></span>
+        <span class="menu-botao__linha"></span>
+        <span class="menu-botao__linha"></span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <ul class="menu__lista">
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#switches">Switches</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#cupom" class="menu__destaque">Quero meu cupom</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- TELA 1 | RF01: banner principal com chamada promocional -->
+    <section class="banner" id="inicio" aria-labelledby="banner-titulo">
+      <div class="container banner__interno">
+        <div class="banner__texto">
+          <p class="etiqueta">Loja de informática do seu bairro</p>
+          <h1 id="banner-titulo">Teclados mecânicos para <span class="destaque">trabalhar e jogar</span></h1>
+          <p class="banner__descricao">Modelos, switches e periféricos em um só lugar. Veja de perto, tire suas dúvidas e retire na loja ou receba em casa.</p>
+          <div class="banner__botoes">
+            <a href="#produtos" class="botao botao--primario">Ver produtos</a>
+            <a href="#cupom" class="botao botao--secundario">Ganhar cupom de boas-vindas</a>
+          </div>
+        </div>
+        <figure class="banner__imagem">
+          <img src="img/teclado.svg" alt="Ilustração de um teclado mecânico com barra de espaço verde" width="480" height="210">
+        </figure>
+      </div>
+      <div class="container">
+        <ul class="destaques" aria-label="Destaques da loja">
+          <li><span aria-hidden="true">★</span> Produtos em destaque</li>
+          <li><span aria-hidden="true">%</span> Cupom de boas-vindas</li>
+          <li><span aria-hidden="true">⌂</span> Retirada na loja</li>
+          <li><span aria-hidden="true">➜</span> Entrega no bairro</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RF02: características dos teclados em linguagem simples -->
+    <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="container">
+        <h2 id="sobre-titulo" class="secao__titulo">Por que um teclado mecânico?</h2>
+        <p class="secao__subtitulo">A TecladoMania é uma loja de bairro especializada em periféricos. Explicamos tudo sem complicação:</p>
+        <div class="grade grade--4">
+          <article class="cartao-info">
+            <span class="cartao-info__icone" aria-hidden="true">⌨</span>
+            <h3>Switches</h3>
+            <p>Cada tecla tem um mecanismo próprio (switch), que define a sensação e o som da digitação.</p>
+          </article>
+          <article class="cartao-info">
+            <span class="cartao-info__icone" aria-hidden="true">✦</span>
+            <h3>Iluminação RGB</h3>
+            <p>Teclas iluminadas com cores ajustáveis, que ajudam a digitar no escuro e deixam o setup bonito.</p>
+          </article>
+          <article class="cartao-info">
+            <span class="cartao-info__icone" aria-hidden="true">Ç</span>
+            <h3>Padrão ABNT2</h3>
+            <p>Layout brasileiro, com a tecla Ç e acentos no lugar de costume. Nada de adaptação.</p>
+          </article>
+          <article class="cartao-info">
+            <span class="cartao-info__icone" aria-hidden="true">≈</span>
+            <h3>Com ou sem fio</h3>
+            <p>Modelos com cabo USB ou sem fio (Bluetooth / receptor), conforme o modelo escolhido.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 2 | RF03: catálogo de produtos -->
+    <section class="secao secao--escura" id="produtos" aria-labelledby="produtos-titulo">
+      <div class="container">
+        <h2 id="produtos-titulo" class="secao__titulo">Nossos produtos</h2>
+        <div class="grade grade--3">
+          <article class="produto">
+            <img src="img/teclado.svg" alt="Teclado mecânico K-01, layout completo" width="320" height="140" loading="lazy">
+            <div class="produto__corpo">
+              <h3>Teclado K-01</h3>
+              <p>Layout completo ABNT2, switch Red, iluminação RGB e cabo USB.</p>
+              <p class="produto__preco">R$ 299<span aria-hidden="true">*</span><span class="sr-only"> (preço demonstrativo)</span></p>
+              <a href="#cupom" class="botao botao--primario botao--bloco" aria-label="Tenho interesse no Teclado K-01">Tenho interesse</a>
+            </div>
+          </article>
+          <article class="produto">
+            <img src="img/teclado.svg" alt="Teclado mecânico K-02 sem fio" width="320" height="140" loading="lazy">
+            <div class="produto__corpo">
+              <h3>Teclado K-02</h3>
+              <p>ABNT2, switch Brown, RGB e conexão sem fio (Bluetooth) ou com cabo.</p>
+              <p class="produto__preco">R$ 349<span aria-hidden="true">*</span><span class="sr-only"> (preço demonstrativo)</span></p>
+              <a href="#cupom" class="botao botao--primario botao--bloco" aria-label="Tenho interesse no Teclado K-02">Tenho interesse</a>
+            </div>
+          </article>
+          <article class="produto">
+            <img src="img/kit-gamer.svg" alt="Kit gamer com teclado compacto e mouse" width="320" height="140" loading="lazy">
+            <div class="produto__corpo">
+              <h3>Kit Gamer</h3>
+              <p>Teclado compacto com switch Blue e mouse óptico. Ótimo para começar.</p>
+              <p class="produto__preco">R$ 189<span aria-hidden="true">*</span><span class="sr-only"> (preço demonstrativo)</span></p>
+              <a href="#cupom" class="botao botao--primario botao--bloco" aria-label="Tenho interesse no Kit Gamer">Tenho interesse</a>
+            </div>
+          </article>
+        </div>
+        <p class="aviso">*Preços apenas demonstrativos para o protótipo.</p>
+      </div>
+    </section>
+
+    <!-- TELA 3 | RF04: comparação de switches -->
+    <section class="secao" id="switches" aria-labelledby="switches-titulo">
+      <div class="container">
+        <h2 id="switches-titulo" class="secao__titulo">Compare os switches</h2>
+        <div class="grade grade--3">
+          <article class="switch switch--red">
+            <h3>Red</h3>
+            <p class="switch__tipo">Toque linear</p>
+            <p>Desce de forma suave, sem "degrau". É leve e mais silencioso.</p>
+          </article>
+          <article class="switch switch--blue">
+            <h3>Blue</h3>
+            <p class="switch__tipo">Tátil com clique</p>
+            <p>Dá para sentir e ouvir o "clique" de cada tecla. É o mais barulhento.</p>
+          </article>
+          <article class="switch switch--brown">
+            <h3>Brown</h3>
+            <p class="switch__tipo">Tátil e discreto</p>
+            <p>Tem um leve "degrau" ao apertar, mas sem o clique alto. Um meio-termo.</p>
+          </article>
+        </div>
+
+        <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela de comparação dos switches">
+          <table class="tabela">
+            <caption>Comparação geral entre os switches</caption>
+            <thead>
+              <tr>
+                <th scope="col">Switch</th>
+                <th scope="col">Sensação</th>
+                <th scope="col">Ruído</th>
+                <th scope="col">Costuma agradar quem</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Red</th><td>Linear e leve</td><td>Baixo</td><td>Joga e quer resposta rápida</td></tr>
+              <tr><th scope="row">Blue</th><td>Tátil com clique</td><td>Alto</td><td>Gosta de sentir e ouvir a tecla</td></tr>
+              <tr><th scope="row">Brown</th><td>Tátil suave</td><td>Médio</td><td>Digita e joga no mesmo teclado</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="aviso aviso--claro">A escolha depende da preferência e do tipo de uso. Venha testar na loja!</p>
+        <p class="centro"><a href="#produtos" class="botao botao--secundario-escuro">Ver modelos</a></p>
+      </div>
+    </section>
+
+    <!-- TELA 4 e 5 | RF05 a RF09 e RF17: formulário, validação, confirmação e cupom -->
+    <section class="secao secao--destaque" id="cupom" aria-labelledby="cupom-titulo">
+      <div class="container container--estreito">
+        <div id="area-formulario">
+          <h2 id="cupom-titulo" class="secao__titulo">Receba seu cupom</h2>
+          <p class="secao__subtitulo">Preencha seus dados para ganhar o cupom de boas-vindas e receber as ofertas da loja pelo WhatsApp.</p>
+
+          <form class="formulario" id="formulario-cupom" novalidate>
+            <div class="campo">
+              <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+              <input type="text" id="nome" name="nome" placeholder="Digite seu nome" autocomplete="name" required aria-describedby="erro-nome">
+              <p class="campo__erro" id="erro-nome" aria-live="polite"></p>
+            </div>
+
+            <div class="campo">
+              <label for="whatsapp">WhatsApp com DDD <span aria-hidden="true">*</span></label>
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="(51) 90000-0000" autocomplete="tel-national" inputmode="numeric" maxlength="15" required aria-describedby="erro-whatsapp">
+              <p class="campo__erro" id="erro-whatsapp" aria-live="polite"></p>
+            </div>
+
+            <div class="campo">
+              <label for="bairro">Bairro <span aria-hidden="true">*</span></label>
+              <input type="text" id="bairro" name="bairro" placeholder="Seu bairro" autocomplete="address-level3" required aria-describedby="erro-bairro">
+              <p class="campo__erro" id="erro-bairro" aria-live="polite"></p>
+            </div>
+
+            <!-- RF06 / RNF06: aviso de privacidade (LGPD) -->
+            <div class="privacidade" id="aviso-privacidade">
+              <strong>Aviso de privacidade:</strong> usamos seu nome, WhatsApp e bairro apenas para enviar o cupom e ofertas da TecladoMania. Não compartilhamos seus dados e você pode pedir a exclusão a qualquer momento pelo WhatsApp da loja.
+            </div>
+
+            <div class="campo campo--checkbox">
+              <input type="checkbox" id="aceite" name="aceite" required aria-describedby="aviso-privacidade erro-aceite">
+              <label for="aceite">Li e aceito o aviso de privacidade.</label>
+              <p class="campo__erro" id="erro-aceite" aria-live="polite"></p>
+            </div>
+
+            <p class="obrigatorio">* Campos obrigatórios</p>
+
+            <button type="submit" class="botao botao--primario botao--bloco" id="botao-enviar">Enviar</button>
+
+            <!-- RF08: mensagem de falha no envio -->
+            <div class="mensagem-falha" id="mensagem-falha" role="alert" hidden>
+              Não foi possível concluir o cadastro agora. Tente novamente em instantes ou fale com a loja pelo WhatsApp.
+            </div>
+          </form>
+        </div>
+
+        <!-- TELA 5 | RF08 / RF09: confirmação e cupom (aparece só após envio aceito) -->
+        <div class="confirmacao" id="confirmacao" tabindex="-1" hidden>
+          <h2 class="secao__titulo">Cadastro recebido!</h2>
+          <p>Obrigado pelo interesse, <span id="confirmacao-nome"></span>. Use o cupom abaixo na loja:</p>
+          <p class="cupom" aria-label="Código do cupom: BEMVINDO10">BEMVINDO10<span aria-hidden="true">*</span></p>
+          <p class="aviso aviso--claro">*Cupom ilustrativo: 10% de desconto na primeira compra, válido por 30 dias. Regras finais a definir pela loja.</p>
+          <a href="https://wa.me/5551900000000?text=Ol%C3%A1!%20Acabei%20de%20me%20cadastrar%20e%20quero%20usar%20o%20cupom%20BEMVINDO10." class="botao botao--whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp (abre em nova aba)">Falar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 6 | RF10 / RF11: localização, horário e opções de recebimento -->
+    <section class="secao" id="contato" aria-labelledby="contato-titulo">
+      <div class="container">
+        <h2 id="contato-titulo" class="secao__titulo">Encontre a loja</h2>
+        <div class="localizacao">
+          <figure class="localizacao__mapa">
+            <img src="img/mapa.svg" alt="Mapa ilustrativo mostrando a localização fictícia da loja" width="400" height="260" loading="lazy">
+          </figure>
+          <div class="localizacao__dados">
+            <h3>Endereço</h3>
+            <address>
+              Rua Demonstrativa, 100<br>
+              Bairro Fictício – Canoas/RS
+            </address>
+            <h3>Horários</h3>
+            <p>Segunda a sexta: 9h às 18h<br>Sábado: 9h às 13h</p>
+            <h3>Como receber</h3>
+            <ul class="lista-check">
+              <li>Retirada na loja sem custo</li>
+              <li>Entrega no bairro e arredores, conforme disponibilidade</li>
+            </ul>
+            <p class="aviso aviso--claro">Endereço, horários e condições são dados fictícios do protótipo.</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Canoas%2C+RS" class="botao botao--secundario-escuro" target="_blank" rel="noopener" aria-label="Como chegar (abre o Google Maps em nova aba)">Como chegar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 7 | RF13: depoimentos (identificados como exemplos) -->
+    <section class="secao secao--escura" id="depoimentos" aria-labelledby="depoimentos-titulo">
+      <div class="container">
+        <h2 id="depoimentos-titulo" class="secao__titulo">O que os clientes dizem</h2>
+        <div class="grade grade--3">
+          <blockquote class="depoimento">
+            <p>"Testei os switches na loja antes de comprar. Levei o K-02 e retirei no mesmo dia."</p>
+            <footer>— Cliente exemplo 1</footer>
+          </blockquote>
+          <blockquote class="depoimento">
+            <p>"Me explicaram a diferença entre Red e Blue sem enrolação. Recomendo!"</p>
+            <footer>— Cliente exemplo 2</footer>
+          </blockquote>
+          <blockquote class="depoimento">
+            <p>"Usei o cupom de boas-vindas e recebi o kit em casa no dia seguinte."</p>
+            <footer>— Cliente exemplo 3</footer>
+          </blockquote>
+        </div>
+        <p class="aviso">Depoimentos demonstrativos, identificados como exemplos.</p>
+      </div>
+    </section>
+
+    <!-- TELA 7 | RF14: perguntas frequentes -->
+    <section class="secao" id="faq" aria-labelledby="faq-titulo">
+      <div class="container container--estreito">
+        <h2 id="faq-titulo" class="secao__titulo">Dúvidas frequentes</h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Quais formas de pagamento são aceitas?</summary>
+            <p>Pix, dinheiro e cartão de débito ou crédito (parcelamento a definir pela loja).</p>
+          </details>
+          <details class="faq__item">
+            <summary>A loja realiza entregas?</summary>
+            <p>Sim, no bairro e arredores, conforme disponibilidade. Consulte o valor do frete pelo WhatsApp.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Como funciona a garantia?</summary>
+            <p>Todos os produtos têm a garantia legal de 90 dias, além da garantia do fabricante quando houver.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Posso retirar o pedido na loja?</summary>
+            <p>Pode! Faça a reserva pelo WhatsApp e retire no horário de atendimento, sem custo.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Posso testar o teclado antes de comprar?</summary>
+            <p>Sim. Na loja temos modelos com switches Red, Blue e Brown para você testar.</p>
+          </details>
+        </div>
+        <p class="aviso aviso--claro">Respostas demonstrativas; as definitivas dependem das políticas da loja.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__interno">
+      <div>
+        <p class="rodape__marca">Teclado<strong>Mania</strong></p>
+        <p>Loja fictícia criada para o Projeto Final – Desenvolvimento de Sistemas Web I – Faculdade QI.</p>
+      </div>
+      <div class="rodape__assinatura">
+        <img src="img/logo-techhard.svg" alt="" width="40" height="40">
+        <p>Página desenvolvida por <strong>TechHard</strong><br><span>Landing pages que convertem.</span></p>
+      </div>
+    </div>
+    <p class="rodape__copy">© 2026 TechHard – projeto acadêmico. Dados comerciais demonstrativos.</p>
+  </footer>
+
+  <!-- RF12: botão flutuante de WhatsApp (número demonstrativo) -->
+  <a href="https://wa.me/5551900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TecladoMania." class="whatsapp-flutuante" target="_blank" rel="noopener" aria-label="Falar com a loja no WhatsApp (abre em nova aba)">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.3 16 26.3zm5.9-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
