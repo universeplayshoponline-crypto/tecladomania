@@ -5,6 +5,8 @@ Landing page da loja fictícia **TecladoMania**, desenvolvida pela agência **Te
 **Grupo:** Anderson de Jesus Correa, Luiz Gustavo Deglinomeni, Juliana E. Neumann e Yago de Linhares França
 **Professor:** Cléber Figueiredo Fidelles
 
+**Página publicada:** https://universeplayshoponline-crypto.github.io/tecladomania/
+
 ## Tecnologias
 HTML5 (layout semântico), CSS3 (Grid, Flexbox, media queries) e JavaScript (validação e interações).
 
@@ -57,7 +59,7 @@ Para testar a falha de envio (T06), abra a página com `?falha=1` no final do en
 | T06 Falha de envio | Mostra aviso e orienta usar o WhatsApp |
 | T07 WhatsApp | Abre conversa (número demonstrativo) |
 | T08 Responsividade | Sem rolagem horizontal em 1366px, 800px e 390px |
-| T09 Navegadores | Testado no Chrome; conferir no Edge e Firefox antes de entregar |
+| T09 Navegadores | Testado no Chrome e no motor do Edge (Chromium), inclusive na versão publicada; conferir no Firefox |
 | T10 Imagens | Carregam com proporção correta |
 
 > Endereço, telefone, preços, cupom e depoimentos são dados demonstrativos.
