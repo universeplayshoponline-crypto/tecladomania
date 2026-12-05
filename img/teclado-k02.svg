@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140">
+  <rect x="14" y="24" width="268" height="106" rx="14" fill="#15181c"/>
+  <rect x="14" y="18" width="268" height="106" rx="14" fill="#2b3036" stroke="#22c55e" stroke-width="2"/>
+  <rect x="26" y="30" width="22" height="18" rx="4" fill="#22c55e"/>
+  <g fill="#3a4048" stroke="#4b525b">
+    <rect x="52" y="30" width="20" height="18" rx="4"/><rect x="76" y="30" width="20" height="18" rx="4"/>
+    <rect x="100" y="30" width="20" height="18" rx="4"/><rect x="124" y="30" width="20" height="18" rx="4"/>
+    <rect x="148" y="30" width="20" height="18" rx="4"/><rect x="172" y="30" width="20" height="18" rx="4"/>
+    <rect x="196" y="30" width="20" height="18" rx="4"/><rect x="220" y="30" width="20" height="18" rx="4"/>
+    <rect x="244" y="30" width="26" height="18" rx="4"/>
+    <rect x="26" y="52" width="30" height="18" rx="4"/><rect x="60" y="52" width="20" height="18" rx="4"/>
+    <rect x="84" y="52" width="20" height="18" rx="4"/><rect x="108" y="52" width="20" height="18" rx="4"/>
+    <rect x="132" y="52" width="20" height="18" rx="4"/><rect x="156" y="52" width="20" height="18" rx="4"/>
+    <rect x="180" y="52" width="20" height="18" rx="4"/><rect x="204" y="52" width="20" height="18" rx="4"/>
+    <rect x="228" y="52" width="42" height="18" rx="4"/>
+    <rect x="26" y="74" width="38" height="18" rx="4"/><rect x="68" y="74" width="20" height="18" rx="4"/>
+    <rect x="92" y="74" width="20" height="18" rx="4"/><rect x="116" y="74" width="20" height="18" rx="4"/>
+    <rect x="140" y="74" width="20" height="18" rx="4"/><rect x="164" y="74" width="20" height="18" rx="4"/>
+    <rect x="188" y="74" width="20" height="18" rx="4"/><rect x="212" y="74" width="20" height="18" rx="4"/>
+  </g>
+  <rect x="236" y="74" width="34" height="18" rx="4" fill="#22c55e"/>
+  <g fill="#3a4048" stroke="#4b525b">
+    <rect x="26" y="96" width="28" height="18" rx="4"/><rect x="58" y="96" width="28" height="18" rx="4"/>
+    <rect x="204" y="96" width="30" height="18" rx="4"/><rect x="238" y="96" width="32" height="18" rx="4"/>
+  </g>
+  <rect x="90" y="96" width="110" height="18" rx="4" fill="#22c55e"/>
+  <!-- Ondas de conexão sem fio -->
+  <g fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round">
+    <circle cx="290" cy="28" r="2.5" fill="#22c55e"/>
+    <path d="M292 20 a10 10 0 0 1 8 8"/>
+    <path d="M292 13 a17 17 0 0 1 15 15"/>
+  </g>
+</svg>

@@ -61,6 +61,7 @@ a {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
   outline: 3px solid var(--verde);
@@ -118,11 +119,15 @@ summary:focus-visible,
   text-align: center;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: transform 0.15s, background-color 0.15s;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .botao:hover {
   transform: translateY(-2px);
+}
+
+.botao:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .botao--primario {
@@ -166,6 +171,16 @@ summary:focus-visible,
   z-index: 100;
   background: var(--cinza-escuro);
   border-bottom: 2px solid var(--verde);
+}
+
+/* Glassmorphism: só onde o navegador suporta desfoque de fundo */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cabecalho {
+    background: rgba(31, 35, 40, 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  }
 }
 
 .cabecalho__interno {
@@ -262,9 +277,28 @@ summary:focus-visible,
 
 /* ---------- Banner (Tela 1) ---------- */
 .banner {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, var(--cinza-escuro) 0%, var(--cinza-medio) 100%);
   color: var(--branco);
   padding: 64px 0 32px;
+}
+
+/* Brilho verde decorativo (camada de fundo do parallax) */
+.banner::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 60%;
+  height: 120%;
+  background: radial-gradient(closest-side, rgba(34, 197, 94, 0.22), rgba(34, 197, 94, 0));
+  transform: translate3d(0, var(--parallax-fundo, 0px), 0);
+  pointer-events: none;
+}
+
+.banner > .container {
+  position: relative;
 }
 
 .banner__interno {
@@ -312,6 +346,17 @@ summary:focus-visible,
   filter: drop-shadow(0 0 24px rgba(34, 197, 94, 0.35));
 }
 
+/* Camada da frente do parallax */
+.banner__imagem img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid rgba(34, 197, 94, 0.55);
+  transform: translate3d(0, var(--parallax-imagem, 0px), 0);
+  will-change: transform;
+}
+
 .destaques {
   display: flex;
   flex-wrap: wrap;
@@ -342,6 +387,10 @@ summary:focus-visible,
 
 .secao--destaque {
   background: var(--verde-claro);
+}
+
+.secao--destaque a:not(.botao) {
+  color: #14532d;
 }
 
 .secao__titulo {
@@ -420,18 +469,26 @@ summary:focus-visible,
   border-radius: var(--raio);
   overflow: hidden;
   border: 1px solid #3a4048;
-  transition: transform 0.2s, border-color 0.2s;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.produto:hover {
-  transform: translateY(-4px);
+.produto:hover,
+.produto:focus-within {
+  transform: translateY(-6px);
   border-color: var(--verde);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(34, 197, 94, 0.35), 0 0 28px rgba(34, 197, 94, 0.18);
 }
 
 .produto img {
   width: 100%;
-  padding: 24px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
   background: #24292f;
+  transition: transform 0.35s ease;
+}
+
+.produto:hover img {
+  transform: scale(1.05);
 }
 
 .produto__corpo {
@@ -533,17 +590,33 @@ summary:focus-visible,
 }
 
 .campo input[type="text"],
-.campo input[type="tel"] {
+.campo input[type="tel"],
+.campo select {
   width: 100%;
   padding: 12px 14px;
   font-size: 1rem;
   font-family: inherit;
   border: 2px solid #c9d0cc;
   border-radius: 8px;
+  background: var(--branco);
+  color: var(--cinza-escuro);
 }
 
-.campo input:focus {
+.campo input:focus,
+.campo select:focus {
   border-color: var(--verde-escuro);
+}
+
+.campo-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .campo input[aria-invalid="true"] {
@@ -615,8 +688,26 @@ summary:focus-visible,
   text-align: center;
 }
 
-.confirmacao:focus {
+.confirmacao:focus:not(:focus-visible) {
   outline: none;
+}
+
+.aviso-demo {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--cinza-claro);
+  color: var(--cinza-texto);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.confirmacao__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 .cupom {
@@ -778,6 +869,16 @@ summary:focus-visible,
   border-top: 1px solid #2b3036;
 }
 
+.rodape__creditos {
+  text-align: center;
+  font-size: 0.8rem;
+  margin: 8px 0 0;
+}
+
+.rodape__creditos a {
+  color: inherit;
+}
+
 /* ---------- WhatsApp flutuante (RF12) ---------- */
 .whatsapp-flutuante {
   position: fixed;
@@ -840,6 +941,8 @@ summary:focus-visible,
 
   .menu.menu--aberto {
     display: block;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
   }
 
   .menu__lista {
@@ -890,12 +993,227 @@ summary:focus-visible,
     padding: 12px 18px;
   }
 
+  .confirmacao__acoes {
+    flex-direction: column;
+  }
+
+  .confirmacao__acoes .botao {
+    width: 100%;
+  }
+
   .rodape__interno {
     flex-direction: column;
     text-align: center;
     align-items: center;
   }
 }
+
+/* =========================================================
+   EFEITOS VISUAIS (hover, glassmorphism, marquee, scroll reveal)
+   ========================================================= */
+
+/* ---------- Hover: botões e menu ---------- */
+.botao--primario:hover {
+  box-shadow: 0 8px 22px rgba(34, 197, 94, 0.35);
+}
+
+.botao--secundario:hover {
+  background: rgba(34, 197, 94, 0.12);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.12);
+}
+
+.botao--secundario-escuro:hover {
+  background: var(--cinza-escuro);
+  color: var(--branco);
+}
+
+.botao--whatsapp:hover {
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+}
+
+.menu__lista a {
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu__lista a:not(.menu__destaque):hover {
+  color: var(--verde);
+}
+
+.menu__lista .menu__destaque:hover {
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.45);
+}
+
+.marca__tecla {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.marca:hover .marca__tecla {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #111, 0 0 14px rgba(34, 197, 94, 0.4);
+}
+
+/* ---------- Hover: cards ---------- */
+.cartao-info,
+.switch,
+.depoimento {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cartao-info:hover,
+.switch:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
+}
+
+.cartao-info__icone {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cartao-info:hover .cartao-info__icone {
+  transform: rotate(-6deg) scale(1.08);
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.45);
+}
+
+.switch--red:hover { box-shadow: 0 14px 28px rgba(220, 38, 38, 0.16); }
+.switch--blue:hover { box-shadow: 0 14px 28px rgba(37, 99, 235, 0.16); }
+.switch--brown:hover { box-shadow: 0 14px 28px rgba(146, 64, 14, 0.16); }
+
+.depoimento:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3);
+}
+
+.faq__item {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq__item:hover,
+.faq__item[open] {
+  border-color: var(--verde);
+  box-shadow: 0 6px 18px rgba(21, 128, 61, 0.08);
+}
+
+/* ---------- Glassmorphism: formulário e confirmação ---------- */
+.secao--destaque {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Manchas verdes desfocadas atrás do cartão de vidro */
+.secao--destaque::before,
+.secao--destaque::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.secao--destaque::before {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -140px;
+  background: radial-gradient(closest-side, rgba(34, 197, 94, 0.45), rgba(34, 197, 94, 0));
+}
+
+.secao--destaque::after {
+  width: 360px;
+  height: 360px;
+  bottom: -100px;
+  right: -120px;
+  background: radial-gradient(closest-side, rgba(21, 128, 61, 0.35), rgba(21, 128, 61, 0));
+}
+
+.secao--destaque > .container {
+  position: relative;
+  z-index: 1;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .formulario,
+  .confirmacao {
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 12px 36px rgba(21, 128, 61, 0.14);
+  }
+
+  /* Menu do celular em vidro escuro */
+  @media (max-width: 960px) {
+    .menu {
+      background: rgba(31, 35, 40, 0.92);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+  }
+}
+
+/* ---------- Marquee (faixa de vantagens) ---------- */
+.faixa {
+  --faixa-duracao: 35s;
+  --faixa-sentido: normal;
+  overflow: hidden;
+  background: var(--verde);
+  color: var(--cinza-escuro);
+  font-weight: 700;
+  padding: 12px 0;
+}
+
+.faixa__trilho {
+  display: flex;
+  width: max-content;
+  animation: faixa-rolar var(--faixa-duracao) linear infinite;
+  animation-direction: var(--faixa-sentido);
+}
+
+.faixa:hover .faixa__trilho,
+.faixa:focus-within .faixa__trilho {
+  animation-play-state: paused;
+}
+
+.faixa__lista {
+  display: flex;
+  flex-shrink: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.faixa__lista li {
+  white-space: nowrap;
+  padding: 0 28px;
+}
+
+.faixa__lista li::before {
+  content: "◆";
+  margin-right: 28px;
+  font-size: 0.7em;
+  vertical-align: 0.15em;
+  opacity: 0.6;
+}
+
+@keyframes faixa-rolar {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ---------- Scroll reveal ---------- */
+/* A classe .revelar só é colocada pelo JavaScript; sem JS, tudo fica visível. */
+.revelar {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--atraso, 0ms);
+}
+
+.revelar.revelado {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ao terminar a entrada, o JavaScript remove .revelar/.revelado
+   para o elemento voltar às transições de hover normais. */
 
 /* Respeita quem prefere menos animação */
 @media (prefers-reduced-motion: reduce) {
@@ -904,5 +1222,26 @@ summary:focus-visible,
   }
   * {
     transition: none !important;
+  }
+  .revelar {
+    opacity: 1;
+    transform: none;
+  }
+  .faixa__trilho {
+    animation: none;
+    width: auto;
+  }
+  .faixa__lista {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    row-gap: 6px;
+  }
+  .faixa__lista[aria-hidden="true"] {
+    display: none;
+  }
+  .banner::before,
+  .banner__imagem img {
+    transform: none;
   }
 }

@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="TecladoMania: teclados mecânicos, switches e periféricos na loja do seu bairro. Cadastre-se e receba um cupom de boas-vindas.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; base-uri 'self'; form-action 'self' https://formspree.io;">
   <title>TecladoMania | Teclados mecânicos no seu bairro</title>
   <link rel="icon" href="img/logo-techhard.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <!-- Link para pular direto ao conteúdo (acessibilidade - navegação por teclado) -->
@@ -54,7 +56,7 @@
           </div>
         </div>
         <figure class="banner__imagem">
-          <img src="img/teclado.svg" alt="Ilustração de um teclado mecânico com barra de espaço verde" width="480" height="210">
+          <img src="img/banner.jpg" alt="Foto de um teclado mecânico de teclas brancas com iluminação RGB colorida" width="480" height="320">
         </figure>
       </div>
       <div class="container">
@@ -66,6 +68,33 @@
         </ul>
       </div>
     </section>
+
+    <!-- Faixa animada (marquee) com as vantagens da loja.
+         Velocidade: data-velocidade em segundos por volta. Direção: data-direcao="esquerda" ou "direita". -->
+    <div class="faixa" data-velocidade="35" data-direcao="esquerda">
+      <div class="faixa__trilho">
+        <ul class="faixa__lista" aria-label="Vantagens da TecladoMania">
+          <li>Padrão ABNT2 com Ç</li>
+          <li>Switches Red, Blue e Brown</li>
+          <li>Iluminação RGB</li>
+          <li>Modelos com ou sem fio</li>
+          <li>Teste na loja antes de comprar</li>
+          <li>Retirada na loja sem custo</li>
+          <li>Entrega no bairro</li>
+          <li>Cupom de boas-vindas</li>
+        </ul>
+        <ul class="faixa__lista" aria-hidden="true">
+          <li>Padrão ABNT2 com Ç</li>
+          <li>Switches Red, Blue e Brown</li>
+          <li>Iluminação RGB</li>
+          <li>Modelos com ou sem fio</li>
+          <li>Teste na loja antes de comprar</li>
+          <li>Retirada na loja sem custo</li>
+          <li>Entrega no bairro</li>
+          <li>Cupom de boas-vindas</li>
+        </ul>
+      </div>
+    </div>
 
     <!-- RF02: características dos teclados em linguagem simples -->
     <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
@@ -103,30 +132,30 @@
         <h2 id="produtos-titulo" class="secao__titulo">Nossos produtos</h2>
         <div class="grade grade--3">
           <article class="produto">
-            <img src="img/teclado.svg" alt="Teclado mecânico K-01, layout completo" width="320" height="140" loading="lazy">
+            <img src="img/k01.jpg" alt="Foto de teclado com iluminação RGB em arco-íris, representando o Teclado K-01" width="320" height="200" loading="lazy">
             <div class="produto__corpo">
               <h3>Teclado K-01</h3>
               <p>Layout completo ABNT2, switch Red, iluminação RGB e cabo USB.</p>
               <p class="produto__preco">R$ 299<span aria-hidden="true">*</span><span class="sr-only"> (preço demonstrativo)</span></p>
-              <a href="#cupom" class="botao botao--primario botao--bloco" aria-label="Tenho interesse no Teclado K-01">Tenho interesse</a>
+              <a href="#cupom" class="botao botao--primario botao--bloco" data-produto="Teclado K-01" aria-label="Tenho interesse no Teclado K-01">Tenho interesse</a>
             </div>
           </article>
           <article class="produto">
-            <img src="img/teclado.svg" alt="Teclado mecânico K-02 sem fio" width="320" height="140" loading="lazy">
+            <img src="img/k02.jpg" alt="Foto de teclado mecânico compacto preto e cinza sobre mesa branca, representando o Teclado K-02" width="320" height="200" loading="lazy">
             <div class="produto__corpo">
               <h3>Teclado K-02</h3>
               <p>ABNT2, switch Brown, RGB e conexão sem fio (Bluetooth) ou com cabo.</p>
               <p class="produto__preco">R$ 349<span aria-hidden="true">*</span><span class="sr-only"> (preço demonstrativo)</span></p>
-              <a href="#cupom" class="botao botao--primario botao--bloco" aria-label="Tenho interesse no Teclado K-02">Tenho interesse</a>
+              <a href="#cupom" class="botao botao--primario botao--bloco" data-produto="Teclado K-02" aria-label="Tenho interesse no Teclado K-02">Tenho interesse</a>
             </div>
           </article>
           <article class="produto">
-            <img src="img/kit-gamer.svg" alt="Kit gamer com teclado compacto e mouse" width="320" height="140" loading="lazy">
+            <img src="img/kit-gamer.jpg" alt="Foto de mesa gamer com teclado iluminado e mouse sobre mousepad com luz RGB, representando o Kit Gamer" width="320" height="200" loading="lazy">
             <div class="produto__corpo">
               <h3>Kit Gamer</h3>
               <p>Teclado compacto com switch Blue e mouse óptico. Ótimo para começar.</p>
               <p class="produto__preco">R$ 189<span aria-hidden="true">*</span><span class="sr-only"> (preço demonstrativo)</span></p>
-              <a href="#cupom" class="botao botao--primario botao--bloco" aria-label="Tenho interesse no Kit Gamer">Tenho interesse</a>
+              <a href="#cupom" class="botao botao--primario botao--bloco" data-produto="Kit Gamer" aria-label="Tenho interesse no Kit Gamer">Tenho interesse</a>
             </div>
           </article>
         </div>
@@ -195,7 +224,7 @@
 
             <div class="campo">
               <label for="whatsapp">WhatsApp com DDD <span aria-hidden="true">*</span></label>
-              <input type="tel" id="whatsapp" name="whatsapp" placeholder="(51) 90000-0000" autocomplete="tel-national" inputmode="numeric" maxlength="15" required aria-describedby="erro-whatsapp">
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="(51) 90000-0000" autocomplete="tel-national" inputmode="numeric" maxlength="22" required aria-describedby="erro-whatsapp">
               <p class="campo__erro" id="erro-whatsapp" aria-live="polite"></p>
             </div>
 
@@ -205,14 +234,30 @@
               <p class="campo__erro" id="erro-bairro" aria-live="polite"></p>
             </div>
 
+            <div class="campo">
+              <label for="produto-interesse">Produto de interesse (opcional)</label>
+              <select id="produto-interesse" name="produto">
+                <option value="">Ainda não escolhi</option>
+                <option value="Teclado K-01">Teclado K-01 — R$ 299*</option>
+                <option value="Teclado K-02">Teclado K-02 — R$ 349*</option>
+                <option value="Kit Gamer">Kit Gamer — R$ 189*</option>
+              </select>
+            </div>
+
+            <!-- Campo armadilha (honeypot) anti-spam -->
+            <div class="campo-oculto" aria-hidden="true">
+              <label for="empresa-site">Deixe este campo em branco</label>
+              <input type="text" id="empresa-site" name="_gotcha" tabindex="-1" autocomplete="off">
+            </div>
+
             <!-- RF06 / RNF06: aviso de privacidade (LGPD) -->
             <div class="privacidade" id="aviso-privacidade">
-              <strong>Aviso de privacidade:</strong> usamos seu nome, WhatsApp e bairro apenas para enviar o cupom e ofertas da TecladoMania. Não compartilhamos seus dados e você pode pedir a exclusão a qualquer momento pelo WhatsApp da loja.
+              <strong>Aviso de privacidade:</strong> usamos seu nome, WhatsApp, bairro e o produto de interesse (se informado) apenas para enviar o cupom e ofertas da TecladoMania. Não compartilhamos seus dados e você pode pedir a exclusão a qualquer momento pelo WhatsApp da loja.
             </div>
 
             <div class="campo campo--checkbox">
               <input type="checkbox" id="aceite" name="aceite" required aria-describedby="aviso-privacidade erro-aceite">
-              <label for="aceite">Li e aceito o aviso de privacidade.</label>
+              <label for="aceite">Li e aceito o aviso de privacidade. <span aria-hidden="true">*</span></label>
               <p class="campo__erro" id="erro-aceite" aria-live="polite"></p>
             </div>
 
@@ -231,9 +276,13 @@
         <div class="confirmacao" id="confirmacao" tabindex="-1" hidden>
           <h2 class="secao__titulo">Cadastro recebido!</h2>
           <p>Obrigado pelo interesse, <span id="confirmacao-nome"></span>. Use o cupom abaixo na loja:</p>
-          <p class="cupom" aria-label="Código do cupom: BEMVINDO10">BEMVINDO10<span aria-hidden="true">*</span></p>
+          <p class="cupom" id="confirmacao-cupom" aria-label="Código do cupom"></p>
           <p class="aviso aviso--claro">*Cupom ilustrativo: 10% de desconto na primeira compra, válido por 30 dias. Regras finais a definir pela loja.</p>
-          <a href="https://wa.me/5551900000000?text=Ol%C3%A1!%20Acabei%20de%20me%20cadastrar%20e%20quero%20usar%20o%20cupom%20BEMVINDO10." class="botao botao--whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp (abre em nova aba)">Falar no WhatsApp</a>
+          <p class="aviso-demo" id="aviso-demo" hidden>Modo demonstração: nenhum dado foi enviado ou armazenado em servidor.</p>
+          <div class="confirmacao__acoes">
+            <a href="#" id="confirmacao-whatsapp" class="botao botao--whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp (abre em nova aba)">Falar no WhatsApp</a>
+            <button type="button" class="botao botao--secundario-escuro" id="botao-novo-cadastro">Enviar outro cadastro</button>
+          </div>
         </div>
       </div>
     </section>
@@ -260,7 +309,7 @@
               <li>Entrega no bairro e arredores, conforme disponibilidade</li>
             </ul>
             <p class="aviso aviso--claro">Endereço, horários e condições são dados fictícios do protótipo.</p>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Canoas%2C+RS" class="botao botao--secundario-escuro" target="_blank" rel="noopener" aria-label="Como chegar (abre o Google Maps em nova aba)">Como chegar</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Canoas%2C+RS" class="botao botao--secundario-escuro" target="_blank" rel="noopener noreferrer" aria-label="Como chegar (abre o Google Maps em nova aba)">Como chegar</a>
           </div>
         </div>
       </div>
@@ -331,13 +380,12 @@
       </div>
     </div>
     <p class="rodape__copy">© 2026 TechHard – projeto acadêmico. Dados comerciais demonstrativos.</p>
+    <p class="rodape__creditos">Fotos: Bestami Sarıkaya, Kien Lee, Martin Garrido e ELLA DON, via <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>. Fotos ilustrativas; modelos e preços são demonstrativos.</p>
   </footer>
 
   <!-- RF12: botão flutuante de WhatsApp (número demonstrativo) -->
-  <a href="https://wa.me/5551900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TecladoMania." class="whatsapp-flutuante" target="_blank" rel="noopener" aria-label="Falar com a loja no WhatsApp (abre em nova aba)">
+  <a href="https://wa.me/5551900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TecladoMania." class="whatsapp-flutuante" target="_blank" rel="noopener noreferrer" aria-label="Falar com a loja no WhatsApp (abre em nova aba)">
     <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.3 16 26.3zm5.9-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>
   </a>
-
-  <script src="js/script.js"></script>
 </body>
 </html>

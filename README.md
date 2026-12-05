@@ -13,9 +13,10 @@ HTML5 (layout semântico), CSS3 (Grid, Flexbox, media queries) e JavaScript (val
 ## Estrutura
 ```
 index.html      → estrutura da página (Telas 1 a 8 da prototipagem)
-css/style.css   → visual e responsividade
-js/script.js    → menu do celular, máscara e validação do formulário, confirmação/falha
-img/            → logo e ilustrações (SVG)
+css/style.css   → visual, acessibilidade e responsividade
+js/script.js    → menu do celular, seleção de produto, máscara/validação, confirmação/falha
+img/            → fotos dos produtos (JPG, Unsplash), logo, mapa e ilustrações (SVG)
+.gitignore      → arquivos locais ignorados pelo Git
 ```
 
 ## Requisitos atendidos
@@ -38,9 +39,9 @@ img/            → logo e ilustrações (SVG)
 ## Receber os contatos de verdade (opcional)
 1. Crie uma conta grátis em https://formspree.io e um novo formulário.
 2. Copie o endereço (ex.: `https://formspree.io/f/abcdwxyz`).
-3. Cole em `ENDERECO_ENVIO` no início de `js/script.js`.
+3. Cole em `ENDERECO_ENVIO` no início de `js/script.js` (caso utilize outro domínio além de `formspree.io`, atualize também a meta tag `Content-Security-Policy` em `index.html`).
 
-Sem isso, a página funciona em **modo demonstração** (simula o envio).
+Sem isso, a página funciona em **modo demonstração** (simula o envio e exibe aviso informativo na confirmação).
 Para testar a falha de envio (T06), abra a página com `?falha=1` no final do endereço.
 
 ## Publicar no GitHub Pages
@@ -63,3 +64,10 @@ Para testar a falha de envio (T06), abra a página com `?falha=1` no final do en
 | T10 Imagens | Carregam com proporção correta |
 
 > Endereço, telefone, preços, cupom e depoimentos são dados demonstrativos.
+
+## Créditos das imagens
+Fotos da [Unsplash](https://unsplash.com) (Licença Unsplash, uso gratuito). São ilustrativas: os modelos e preços da loja são demonstrativos.
+- Banner: Bestami Sarıkaya (@bbestamis)
+- Teclado K-01: Kien Lee (@kienlee)
+- Teclado K-02: Martin Garrido (@martingarrido)
+- Kit Gamer: ELLA DON (@elladon)
