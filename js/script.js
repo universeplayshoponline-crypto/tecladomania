@@ -17,7 +17,7 @@
    com ?falha=1 no final do endereço.
    --------------------------------------------------------- */
 const ENDERECO_ENVIO = "";
-const WHATSAPP_LOJA = "5551900000000";
+const WHATSAPP_LOJA = "5551994564464";
 const CUPOM_DEMONSTRACAO = ["BEM", "VINDO", "10"].join("");
 const TEMPO_LIMITE_ENVIO_MS = 10000;
 

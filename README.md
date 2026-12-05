@@ -29,8 +29,8 @@ img/            → fotos dos produtos (JPG, Unsplash), logo, mapa e ilustraçõ
 | RF05, RF06 | Formulário com nome, WhatsApp, bairro e aviso de privacidade |
 | RF07 | Validação em JavaScript com mensagem em cada campo |
 | RF08, RF09 | Confirmação com cupom BEMVINDO10 (só após envio aceito) e aviso de falha |
-| RF10, RF11 | Endereço, horário, mapa ilustrativo, retirada/entrega |
-| RF12 | Botão flutuante de WhatsApp e botão na confirmação |
+| RF10, RF11 | Endereço real, horário, mapa ilustrativo, link "Como chegar" (Google Maps), retirada/entrega |
+| RF12 | Botão flutuante de WhatsApp e botão na confirmação, número (51) 99456-4464 |
 | RF13, RF14 | Depoimentos (exemplos) e perguntas frequentes |
 | RF16, RNF03 | Layout responsivo para computador, tablet e celular |
 | RF17 | Envio configurável (Formspree) em `js/script.js` |
@@ -58,12 +58,12 @@ Para testar a falha de envio (T06), abra a página com `?falha=1` no final do en
 | T04 WhatsApp inválido | Pede a correção do número |
 | T05 Envio válido | Mostra a confirmação com o cupom |
 | T06 Falha de envio | Mostra aviso e orienta usar o WhatsApp |
-| T07 WhatsApp | Abre conversa (número demonstrativo) |
+| T07 WhatsApp | Abre conversa com o número (51) 99456-4464 |
 | T08 Responsividade | Sem rolagem horizontal em 1366px, 800px e 390px |
 | T09 Navegadores | Testado no Chrome e no motor do Edge (Chromium), inclusive na versão publicada; conferir no Firefox |
 | T10 Imagens | Carregam com proporção correta |
 
-> Endereço, telefone, preços, cupom e depoimentos são dados demonstrativos.
+> Endereço e WhatsApp são reais (Rua dos Jaborandis, 145 – Igara, Canoas/RS). Preços, cupom, horários e depoimentos são dados demonstrativos.
 
 ## Créditos das imagens
 Fotos da [Unsplash](https://unsplash.com) (Licença Unsplash, uso gratuito). São ilustrativas: os modelos e preços da loja são demonstrativos.
