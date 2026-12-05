@@ -33,7 +33,7 @@ img/            → fotos dos produtos (JPG, Unsplash), logo, mapa e ilustraçõ
 | RF12 | Botão flutuante de WhatsApp e botão na confirmação, número (51) 99456-4464 |
 | RF13, RF14 | Depoimentos (exemplos) e perguntas frequentes |
 | RF16, RNF03 | Layout responsivo para computador, tablet e celular |
-| RF17 | Envio configurável (Formspree) em `js/script.js` |
+| RF17 | **Parcial – modo demonstração:** o envio é simulado e os contatos não são recebidos. O código já está pronto para o Formspree (`ENDERECO_ENVIO` em `js/script.js`), falta só criar a conta e colar o endereço |
 | RNF08 | `alt` nas imagens, `label` nos campos, foco visível, link "pular para o conteúdo", navegação por teclado |
 
 ## Receber os contatos de verdade (opcional)
@@ -41,7 +41,7 @@ img/            → fotos dos produtos (JPG, Unsplash), logo, mapa e ilustraçõ
 2. Copie o endereço (ex.: `https://formspree.io/f/abcdwxyz`).
 3. Cole em `ENDERECO_ENVIO` no início de `js/script.js` (caso utilize outro domínio além de `formspree.io`, atualize também a meta tag `Content-Security-Policy` em `index.html`).
 
-Sem isso, a página funciona em **modo demonstração** (simula o envio e exibe aviso informativo na confirmação).
+**Situação atual:** a página está publicada em **modo demonstração**: simula o envio, exibe aviso informativo na confirmação e **não guarda nem encaminha** os dados preenchidos.
 Para testar a falha de envio (T06), abra a página com `?falha=1` no final do endereço.
 
 ## Publicar no GitHub Pages
@@ -56,7 +56,7 @@ Para testar a falha de envio (T06), abra a página com `?falha=1` no final do en
 | T02 Catálogo | Cartões exibem imagem, nome, descrição e preço |
 | T03 Formulário vazio | Mostra erro em todos os campos obrigatórios |
 | T04 WhatsApp inválido | Pede a correção do número |
-| T05 Envio válido | Mostra a confirmação com o cupom |
+| T05 Envio válido | Mostra a confirmação com o cupom (envio simulado, modo demonstração) |
 | T06 Falha de envio | Mostra aviso e orienta usar o WhatsApp |
 | T07 WhatsApp | Abre conversa com o número (51) 99456-4464 |
 | T08 Responsividade | Sem rolagem horizontal em 1366px, 800px e 390px |
