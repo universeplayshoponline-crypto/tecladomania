@@ -10,5 +10,5 @@
   <rect x="10" y="205" width="80" height="45" rx="6" fill="#bfe8cd"/>
   <path d="M200 60 c-20 0 -32 15 -32 31 c0 24 32 55 32 55 s32 -31 32 -55 c0 -16 -12 -31 -32 -31z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
   <circle cx="200" cy="92" r="11" fill="#ffffff"/>
-  <text x="200" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#3a4048">Mapa ilustrativo – localização fictícia</text>
+  <text x="200" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#3a4048">Mapa ilustrativo – Igara, Canoas/RS</text>
 </svg>
