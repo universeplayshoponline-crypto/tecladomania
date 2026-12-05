@@ -15,7 +15,7 @@ HTML5 (layout semântico), CSS3 (Grid, Flexbox, media queries) e JavaScript (val
 index.html      → estrutura da página (Telas 1 a 8 da prototipagem)
 css/style.css   → visual, acessibilidade e responsividade
 js/script.js    → menu do celular, seleção de produto, máscara/validação, confirmação/falha
-img/            → fotos dos produtos (JPG, Unsplash), logo, mapa e ilustrações (SVG)
+img/            → fotos dos produtos (JPG, Unsplash), logo e ilustrações (SVG)
 .gitignore      → arquivos locais ignorados pelo Git
 ```
 
@@ -29,7 +29,7 @@ img/            → fotos dos produtos (JPG, Unsplash), logo, mapa e ilustraçõ
 | RF05, RF06 | Formulário com nome, WhatsApp, bairro e aviso de privacidade |
 | RF07 | Validação em JavaScript com mensagem em cada campo |
 | RF08, RF09 | Confirmação com cupom BEMVINDO10 (só após envio aceito) e aviso de falha |
-| RF10, RF11 | Endereço real, horário, mapa ilustrativo, link "Como chegar" (Google Maps), retirada/entrega |
+| RF10, RF11 | Endereço real, horário, mapa real do Google Maps, botão "Como chegar" com rota, retirada/entrega |
 | RF12 | Botão flutuante de WhatsApp e botão na confirmação, número (51) 99456-4464 |
 | RF13, RF14 | Depoimentos (exemplos) e perguntas frequentes |
 | RF16, RNF03 | Layout responsivo para computador, tablet e celular |

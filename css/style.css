@@ -737,8 +737,13 @@ summary:focus-visible,
   box-shadow: var(--sombra);
 }
 
-.localizacao__mapa img {
+.localizacao__mapa img,
+.localizacao__mapa iframe {
+  display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 400 / 260;
+  border: 0;
 }
 
 .localizacao__dados h3 {
